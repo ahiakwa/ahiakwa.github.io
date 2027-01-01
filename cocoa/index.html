@@ -452,7 +452,7 @@
       <p data-i18n="form_subtitle">Leave your details and our manager will contact you.</p>
     </div>
 
-    <form id="cocoaForm" onsubmit="submitForm(event)">
+    <form id="cocoaForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitForm(event)">
 
       <input type="hidden" name="access_key" value="4dbf7628-7218-44c8-b0ce-c2e43ef4d26e">
       <input type="hidden" name="subject" value="New B2B Lead - AHIAKWA COCOA">
@@ -461,6 +461,7 @@
       <input type="text" name="bot_field" tabindex="-1" autocomplete="off"
              aria-hidden="true"
              style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+      <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none;">
 
       <div class="form-group">
         <label for="company" data-i18n="lbl_company">Company Name *</label>
@@ -480,7 +481,7 @@
 
       <div class="form-group">
         <label for="email" data-i18n="lbl_email">Email *</label>
-        <input type="email" id="email" name="Email" required placeholder="john@company.com" data-i18n-placeholder="ph_email">
+        <input type="email" id="email" name="email" required placeholder="john@company.com" data-i18n-placeholder="ph_email">
       </div>
 
       <div class="row">
@@ -722,7 +723,7 @@
       let json;
       try { json = await response.json(); } catch { json = {}; }
 
-      const ok = isWorker ? (json && json.ok === true) : (response.status === 200);
+      const ok = isWorker ? (response.ok && json && json.ok === true) : (response.ok && json && json.success === true);
 
       if (ok) {
         showToast(translations[currentLang].msg_success, 'success');
@@ -733,8 +734,9 @@
         businessInput.value = '';
         items.forEach(i => i.classList.remove('selected'));
       } else {
-        console.error(response, json);
-        showToast(json.message || translations[currentLang].msg_error, 'error');
+        const apiMessage = json && (json.message || (json.body && json.body.message));
+        console.error("Cocoa form submission failed. HTTP status:", response.status, "API message:", apiMessage || "Unknown error");
+        showToast(apiMessage || translations[currentLang].msg_error, 'error');
       }
     })
     .catch(error => {
