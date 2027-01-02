@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COCO | Supply Request</title>
+<title>COCO | Cocoa Beans Supply Request</title>
 
 <!-- SEO -->
-<meta name="description" content="Premium Ghanaian cocoa beans and processed products for B2B buyers. FOB Ghana or CFR Russian ports. EAC compliant (TR CU 021/2011).">
+<meta name="description" content="Ghanaian cocoa beans for B2B buyers. Minimum order: 1 metric ton. Destination port: Novorossiysk, Russia.">
 <meta name="theme-color" content="#0f1115">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp / Telegram -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="COCO">
 <meta property="og:title" content="COCO — Cocoa Supply Request">
-<meta property="og:description" content="Premium Ghanaian cocoa beans and processed products for B2B buyers. FOB Ghana or CFR Russian ports. EAC compliant (TR CU 021/2011).">
+<meta property="og:description" content="Ghanaian cocoa beans for B2B buyers. Minimum order: 1 metric ton. Destination port: Novorossiysk, Russia.">
 <meta property="og:image" content="https://ahiakwa.github.io/cocoa/coco_bg.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="COCO — Premium Ghanaian cocoa supply">
@@ -25,7 +25,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="COCO — Cocoa Supply Request">
-<meta name="twitter:description" content="Premium Ghanaian cocoa beans and processed products for B2B buyers. FOB Ghana or CFR Russian ports. EAC compliant (TR CU 021/2011).">
+<meta name="twitter:description" content="Ghanaian cocoa beans for B2B buyers. Minimum order: 1 metric ton. Destination port: Novorossiysk, Russia.">
 <meta name="twitter:image" content="https://ahiakwa.github.io/cocoa/coco_bg.png">
 <meta name="twitter:image:alt" content="COCO — Premium Ghanaian cocoa supply">
 
@@ -437,7 +437,7 @@
       <div class="price-label" data-i18n="spec_origin">Origin & Profile</div>
       <div class="price-value spec" data-i18n="spec_origin_val">GHANA</div>
       <div class="price-sub" data-i18n="spec_char_val">Forastero, Grade 1, well-fermented, &lt; 7.5% moisture</div>
-      <div class="price-products" data-i18n="spec_products">Available: Raw Cocoa Beans, Cocoa Liquor, Cocoa Butter, Cocoa Powder.</div>
+      <div class="price-products" data-i18n="spec_products">Only raw cocoa beans are offered.</div>
     </div>
     <div class="price-item">
       <div class="price-label" data-i18n="spec_certs">Certificates</div>
@@ -449,7 +449,7 @@
   <div class="form-container">
     <div class="header-title">
       <h1 data-i18n="form_title">Cocoa Supply Request</h1>
-      <p data-i18n="form_subtitle">Leave your details and our manager will contact you.</p>
+      <p data-i18n="form_subtitle">Cocoa beans only. Minimum order: 1 metric ton. Destination port: Novorossiysk, Russia.</p>
     </div>
 
     <form id="cocoaForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitForm(event)">
@@ -502,7 +502,20 @@
 
         <div class="form-group">
           <label for="volume" data-i18n="lbl_volume">Volume (tons) *</label>
-          <input type="number" id="volume" name="Volume" required placeholder="50" min="1" data-i18n-placeholder="ph_volume">
+          <input type="number" id="volume" name="Volume" required placeholder="1" min="1" step="any" data-i18n-placeholder="ph_volume">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="productDisplay" data-i18n="lbl_product">Product</label>
+          <input type="text" id="productDisplay" value="Raw cocoa beans" readonly data-i18n-value="product_display">
+          <input type="hidden" name="Product" id="productInput" value="Raw cocoa beans">
+        </div>
+        <div class="form-group">
+          <label for="destinationPortDisplay" data-i18n="lbl_port">Destination Port</label>
+          <input type="text" id="destinationPortDisplay" value="Novorossiysk, Russia" readonly data-i18n-value="port_display">
+          <input type="hidden" name="Destination Port" id="destinationPortInput" value="Novorossiysk, Russia">
         </div>
       </div>
 
@@ -533,31 +546,34 @@
   const translations = {
     en: {
       price_b2b: "B2B (Wholesale)",
-      price_b2b_sub: "FOB Ghana or CFR Russian ports (Saint Petersburg, Novorossiysk) available",
+      price_b2b_sub: "FOB Ghana or CFR Novorossiysk, Russia only.",
       price_b2b_note: "Final price depends on delivery terms (Incoterms 2020).",
       price_b2c: "Premium Artisan / Micro-Lots (Bagged)",
       price_b2c_sub: "~ $25.8 / kg (Retail)",
       spec_origin: "Origin & Profile",
       spec_origin_val: "GHANA",
       spec_char_val: "Forastero, Grade 1, well-fermented, < 7.5% moisture",
-      spec_products: "Available: Raw Cocoa Beans, Cocoa Liquor, Cocoa Butter, Cocoa Powder.",
+      spec_products: "Only raw cocoa beans are offered.",
       spec_certs: "Certificates",
       spec_certs_val: "QCC, Phyto, Fumigation",
       spec_trace_val: "EAC Compliant (TR CU 021/2011) / Traceable",
       form_title: "Cocoa Supply Request",
-      form_subtitle: "Leave your details and our manager will contact you.",
+      form_subtitle: "Cocoa beans only. Minimum order: 1 metric ton. Destination port: Novorossiysk, Russia.",
       lbl_company: "Company Name *", ph_company: "Chocolate LLC",
       lbl_name: "Contact Person *", ph_name: "John Doe",
       lbl_phone: "Phone *", ph_phone: "+1 (999) 000-00-00",
       lbl_email: "Email *", ph_email: "john@company.com",
+      lbl_product: "Product", product_display: "Raw cocoa beans",
+      lbl_port: "Destination port", port_display: "Novorossiysk, Russia",
       lbl_business: "Business Type *", select_placeholder: "Select...",
       opt_factory: "Confectionery / Chocolate Factory",
       opt_distributor: "B2B Food Ingredients Distributor",
       opt_artisan: "Artisan Chocolate Maker / Specialty Roaster",
       opt_other: "Other",
-      lbl_volume: "Volume (tons) *", ph_volume: "50",
+      lbl_volume: "Volume (metric tons; min. 1) *", ph_volume: "1",
       lbl_message: "Message", ph_message: "Additional requirements...",
       btn_submit: "Submit Request",
+      msg_min_volume: "Minimum order is 1 metric ton.",
       msg_success: "Request sent successfully!",
       msg_error: "Something went wrong. Please try again.",
       msg_sending: "Sending...",
@@ -565,31 +581,34 @@
     },
     ru: {
       price_b2b: "B2B (Опт)",
-      price_b2b_sub: "FOB Гана или CFR порты РФ (Санкт-Петербург, Новороссийск)",
+      price_b2b_sub: "FOB Гана или CFR Новороссийск, Россия.",
       price_b2b_note: "Финальная цена зависит от условий поставки (Инкотермс 2020).",
       price_b2c: "Премиум / Микро-лоты (в мешках)",
       price_b2c_sub: "~ 2 500 ₽ / кг (Розница)",
       spec_origin: "Происхождение и сорт",
       spec_origin_val: "ГАНА",
       spec_char_val: "Форастеро, 1-й сорт (Grade 1), ферментированные, влажность < 7.5%",
-      spec_products: "Доступно: сырые какао-бобы, какао-тертое, какао-масло, какао-порошок.",
+      spec_products: "Предлагаются только какао-бобы.",
       spec_certs: "Сертификаты",
       spec_certs_val: "QCC, Фитосанитарный, Фумигационный",
       spec_trace_val: "Соответствует ТР ТС 021/2011 (ЕАЭС) / Прослеживаемость",
       form_title: "Заявка на поставку какао",
-      form_subtitle: "Оставьте свои данные, и наш менеджер свяжется с вами.",
+      form_subtitle: "Только какао-бобы. Минимальный заказ — 1 тонна. Порт назначения — Новороссийск, Россия.",
       lbl_company: "Название компании *", ph_company: "ООО «Шоколад»",
       lbl_name: "Контактное лицо *", ph_name: "Иван Иванов",
       lbl_phone: "Телефон *", ph_phone: "+7 (999) 000-00-00",
       lbl_email: "Email *", ph_email: "ivan@company.ru",
+      lbl_product: "Продукт", product_display: "Какао-бобы",
+      lbl_port: "Порт назначения", port_display: "Новороссийск, Россия",
       lbl_business: "Тип бизнеса *", select_placeholder: "Выберите...",
       opt_factory: "Кондитерская фабрика / Производство",
       opt_distributor: "Дистрибьютор пищевого сырья (B2B)",
       opt_artisan: "Крафтовый производитель / Bean-to-Bar",
       opt_other: "Другое",
-      lbl_volume: "Объем (тонн) *", ph_volume: "50",
+      lbl_volume: "Объём (тонн, минимум 1) *", ph_volume: "1",
       lbl_message: "Комментарий", ph_message: "Дополнительные требования...",
       btn_submit: "Отправить заявку",
+      msg_min_volume: "Минимальный объём заказа — 1 тонна.",
       msg_success: "Заявка успешно отправлена!",
       msg_error: "Произошла ошибка. Пожалуйста, попробуйте снова.",
       msg_sending: "Отправка...",
@@ -617,6 +636,13 @@
       const key = el.getAttribute('data-i18n-placeholder');
       if (translations[lang][key]) {
         el.setAttribute('placeholder', translations[lang][key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-value]').forEach(el => {
+      const key = el.getAttribute('data-i18n-value');
+      if (translations[lang][key]) {
+        el.value = translations[lang][key];
       }
     });
 
@@ -693,6 +719,16 @@
       customSelect.classList.remove('invalid');
     }
 
+    const volumeInput = document.getElementById('volume');
+    const rawVolume = volumeInput.value.trim();
+    const requestedVolume = Number(rawVolume);
+    if (rawVolume !== "" && (!Number.isFinite(requestedVolume) || requestedVolume < 1)) {
+      volumeInput.setCustomValidity(translations[currentLang].msg_min_volume);
+      isValid = false;
+    } else {
+      volumeInput.setCustomValidity('');
+    }
+
     if (!form.checkValidity()) {
       isValid = false;
       form.reportValidity();
@@ -728,6 +764,7 @@
       if (ok) {
         showToast(translations[currentLang].msg_success, 'success');
         form.reset();
+        setLanguage(currentLang);
 
         selectSelected.classList.remove('has-value');
         selectSelected.textContent = translations[currentLang]['select_placeholder'];
